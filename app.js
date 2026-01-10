@@ -3,40 +3,40 @@ const products = [
     {
         id: 'P1',
         filename: 'sofa 1.png',
-        title: 'Modern 7-Seater Comfort Set',
-        hiddenDescription: 'Experience ultimate luxury with this spacious 7-seater sofa set. Perfect for large families or those who love hosting guests. Features premium fabric, deep cushions, and a modern design that elevates any living room. Available in multiple color options to match your home decor.',
+        title: 'Modern 6-Seater Comfort Set',
+        hiddenDescription: 'Experience ultimate luxury with this spacious 6-seater sofa set. Perfect for large families or those who love hosting guests. Features premium fabric, deep cushions, and a modern design that elevates any living room. Available in multiple color options to match your home decor.',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P1 (sofa 1.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P1 (sofa 1.png).'
     },
     {
         id: 'P2',
         filename: 'sofa 2.png',
-        title: 'Elegant 5-Seater Premium Sofa',
-        hiddenDescription: 'A sophisticated 5-seater sofa that combines elegance with comfort. Ideal for medium-sized living rooms, this piece features high-quality upholstery, plush cushions, and a timeless design. Transform your space into a welcoming haven for family and friends.',
+        title: 'Elegant 7-Seater Premium Dining Set',
+        hiddenDescription: 'A sophisticated dining set designed to bring style and functionality to your dining space. This set includes a spacious dining table and seven comfortable chairs, crafted with quality materials for durability and everyday use. Ideal for family meals and entertaining guests, it combines timeless design with practical comfort to elevate your home..',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P2 (sofa 2.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P2 (sofa 2.png).'
     },
     {
         id: 'P3',
         filename: 'sofa 3.png',
-        title: 'Contemporary 3-Seater Luxury Sofa',
-        hiddenDescription: 'Perfect for modern homes, this 3-seater sofa offers premium comfort in a compact design. Features durable construction, soft cushions, and a sleek aesthetic. Great for apartments or smaller living spaces without compromising on style or comfort.',
+        title: 'Modern Luxury Bed ',
+        hiddenDescription: 'Upgrade your bedroom with this contemporary luxury bed, crafted for comfort and visual appeal. Built with a strong structure and refined finishes, it delivers reliable support while elevating your interior décor. Ideal for modern living spaces, this bed balances functionality, comfort, and timeless style. ',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P3 (sofa 3.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P3 (sofa 3.png).'
     },
     {
         id: 'P4',
         filename: 'sofa 4.png',
-        title: 'Classic 6-Seater Family Set',
-        hiddenDescription: 'A beautiful 6-seater sofa set designed for families who value both style and functionality. With generous seating space, premium materials, and a classic design, this set becomes the centerpiece of your living room. Perfect for movie nights and family gatherings.',
+        title: 'Classic 7-Seater Family Set',
+        hiddenDescription: 'A beautiful 7-seater sofa set designed for families who value both style and functionality. With generous seating space, premium materials, and a classic design, this set becomes the centerpiece of your living room. Perfect for movie nights and family gatherings.',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P4 (sofa 4.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P4 (sofa 4.png).'
     },
     {
         id: 'P5',
         filename: 'sofa 5.png',
-        title: 'Stylish 4-Seater Modern Sofa',
-        hiddenDescription: 'This 4-seater sofa brings modern sophistication to your home. Featuring clean lines, comfortable cushions, and premium finish, it\'s designed for those who appreciate contemporary elegance. Available in various colors to complement your interior design.',
+        title: 'Stylish 6-Seater Modern Sofa',
+        hiddenDescription: 'This 6-seater sofa brings modern sophistication to your home. Featuring clean lines, comfortable cushions, and premium finish, it\'s designed for those who appreciate contemporary elegance. Available in various colors to complement your interior design.',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P5 (sofa 5.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P5 (sofa 5.png).'
     },
@@ -51,24 +51,24 @@ const products = [
     {
         id: 'P7',
         filename: 'sofa 7.png',
-        title: 'Comfortable 5-Seater Relaxation Set',
-        hiddenDescription: 'Designed for ultimate relaxation, this 5-seater sofa set features extra-deep cushions and premium fabric. The ergonomic design supports your body perfectly, making it ideal for long evenings of relaxation. Transform your living room into a comfort zone.',
+        title: 'Comfortable 6-Seater Relaxation Set',
+        hiddenDescription: 'Designed for ultimate relaxation, this 6-seater sofa set features extra-deep cushions and premium fabric. The ergonomic design supports your body perfectly, making it ideal for long evenings of relaxation. Transform your living room into a comfort zone.',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P7 (sofa 7.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P7 (sofa 7.png).'
     },
     {
         id: 'P8',
         filename: 'sofa 8.png',
-        title: 'Elegant 7-Seater Premium Collection',
-        hiddenDescription: 'A stunning 7-seater sofa that combines luxury with practicality. This piece features exquisite craftsmanship, premium materials, and a design that never goes out of style. Perfect for creating a sophisticated living space that impresses guests and provides daily comfort.',
+        title: 'Elegant 8-Seater Premium Collection',
+        hiddenDescription: 'A stunning 8-seater sofa that combines luxury with practicality. This piece features exquisite craftsmanship, premium materials, and a design that never goes out of style. Perfect for creating a sophisticated living space that impresses guests and provides daily comfort.',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P8 (sofa 8.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P8 (sofa 8.png).'
     },
     {
         id: 'P9',
         filename: 'sofa 9.png',
-        title: 'Modern 4-Seater Compact Luxury',
-        hiddenDescription: 'Perfect for modern apartments and smaller spaces, this 4-seater sofa doesn\'t compromise on luxury. Features contemporary design, premium comfort, and space-efficient dimensions. Ideal for young professionals and small families seeking style and functionality.',
+        title: 'Modern 8-Seater Compact Luxury',
+        hiddenDescription: 'Perfect for modern apartments and smaller spaces, this 8-seater sofa doesn\'t compromise on luxury. Features contemporary design, premium comfort, and space-efficient dimensions. Ideal for young professionals and small families seeking style and functionality.',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P9 (sofa 9.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P9 (sofa 9.png).'
     },
@@ -83,8 +83,8 @@ const products = [
     {
         id: 'P11',
         filename: 'sofa 11.png',
-        title: 'Luxury 9-Seater Grand Collection',
-        hiddenDescription: 'The pinnacle of luxury and comfort, this expansive 9-seater sofa set is designed for the most spacious living rooms. With premium materials, exceptional craftsmanship, and generous seating, it\'s perfect for large families and those who love to entertain. Make a statement with this grand centerpiece.',
+        title: 'Luxury 6-Seater Grand Collection',
+        hiddenDescription: 'The pinnacle of luxury and comfort, this expansive 6-seater sofa set is designed for the most spacious living rooms. With premium materials, exceptional craftsmanship, and generous seating, it\'s perfect for large families and those who love to entertain. Make a statement with this grand centerpiece.',
         whatsappMessageBuy: 'Hi Stano Flex Furniture, I\'m interested in Product P11 (sofa 11.png). Please share price, colors, size, and delivery details.',
         whatsappMessageMore: 'Hi, please share more images similar to Product P11 (sofa 11.png).'
     }
@@ -256,26 +256,313 @@ document.addEventListener('click', (e) => {
     }
 });
 
+// Top Navigation Functions
+function initTopNavigation() {
+    const topbar = document.getElementById('topbar');
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const brandLink = document.querySelector('.brand-link');
+
+    // Mobile menu toggle
+    if (menuBtn && nav) {
+        menuBtn.addEventListener('click', () => {
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', !isExpanded);
+            nav.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+            document.body.style.overflow = isExpanded ? '' : 'hidden';
+        });
+
+        // Close menu when clicking nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    nav.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // Close menu when clicking outside (click on overlay)
+        document.addEventListener('click', (e) => {
+            if (nav.classList.contains('active') && 
+                !nav.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                menuBtn.setAttribute('aria-expanded', 'false');
+                nav.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close menu on window resize if switching to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                menuBtn.setAttribute('aria-expanded', 'false');
+                nav.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+
+    // Header shrink on scroll
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.scrollY;
+        
+        if (topbar) {
+            if (currentScroll > 20) {
+                topbar.classList.add('scrolled');
+            } else {
+                topbar.classList.remove('scrolled');
+            }
+        }
+        
+        lastScroll = currentScroll;
+    });
+
+    // Scrollspy for active navigation links
+    const sections = document.querySelectorAll('section[id]');
+    
+    if (sections.length > 0 && navLinks.length > 0) {
+        const observerOptions = {
+            root: null,
+            rootMargin: '-100px 0px -50%',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    
+                    // Remove active class from all nav links
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+
+                    // Special case for home section
+                    if (id === 'home' && window.scrollY < 100) {
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('href') === '#home') {
+                                link.classList.add('active');
+                            } else {
+                                link.classList.remove('active');
+                            }
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Handle scroll to top for home section
+        window.addEventListener('scroll', () => {
+            if (window.scrollY < 100) {
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === '#home') {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+        });
+    }
+
+    // Enhanced smooth scroll with offset
+    function smoothScrollTo(target) {
+        const element = document.querySelector(target);
+        if (element) {
+            const headerHeight = topbar ? topbar.offsetHeight : 80;
+            const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = elementPosition - headerHeight;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    // Apply smooth scroll to all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href === '#' || href === '#topbar') return;
+            
+            e.preventDefault();
+            smoothScrollTo(href);
+        });
+    });
+}
+
 // Initialize on DOM load
 document.addEventListener('DOMContentLoaded', () => {
     renderGallery();
     initModal();
+    initHotDealsCarousel();
+    initTopNavigation();
 });
 
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href === '#') return;
+// Hot Deals Carousel
+function initHotDealsCarousel() {
+    const sliderTrack = document.getElementById('hotDealsTrack');
+    const sliderViewport = document.querySelector('.slider-viewport');
+    
+    if (!sliderTrack || !sliderViewport) return;
+
+    let currentSlide = 0;
+    const totalSlides = 5; // Original slides (we have 6 with duplicate for loop)
+    const autoplayInterval = 3500; // 3.5 seconds
+    let autoplayTimer = null;
+    let isPaused = false;
+
+    // Swipe gesture variables
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let isDragging = false;
+
+    // Function to move to a specific slide
+    function goToSlide(index) {
+        currentSlide = index;
+        const translateX = -currentSlide * 100;
+        sliderTrack.style.transform = `translateX(${translateX}%)`;
+    }
+
+    // Function to move to next slide
+    function nextSlide() {
+        currentSlide++;
         
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+        // If we're about to go past the last real slide, move to duplicate first
+        if (currentSlide === totalSlides) {
+            // Smoothly transition to duplicate slide (index 5)
+            goToSlide(currentSlide);
+            
+            // After transition completes, instantly jump back to first slide
+            setTimeout(() => {
+                sliderTrack.style.transition = 'none';
+                currentSlide = 0;
+                goToSlide(0);
+                
+                // Force reflow
+                void sliderTrack.offsetWidth;
+                
+                // Re-enable transition
+                sliderTrack.style.transition = 'transform 0.6s ease-in-out';
+            }, 600); // Match transition duration
+            return;
+        }
+        
+        // Normal slide transition
+        goToSlide(currentSlide);
+    }
+
+    // Function to start autoplay
+    function startAutoplay() {
+        if (autoplayTimer) clearInterval(autoplayTimer);
+        if (isPaused) return;
+        
+        autoplayTimer = setInterval(() => {
+            nextSlide();
+        }, autoplayInterval);
+    }
+
+    // Function to stop autoplay
+    function stopAutoplay() {
+        if (autoplayTimer) {
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
+        }
+    }
+
+    // Pause on hover (desktop only)
+    sliderViewport.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 769) { // Desktop only
+            isPaused = true;
+            stopAutoplay();
         }
     });
-});
+
+    sliderViewport.addEventListener('mouseleave', () => {
+        if (window.innerWidth >= 769) { // Desktop only
+            isPaused = false;
+            startAutoplay();
+        }
+    });
+
+    // Touch swipe handlers for mobile
+    sliderViewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        isDragging = true;
+        stopAutoplay();
+    }, { passive: true });
+
+    sliderViewport.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        touchEndX = e.touches[0].clientX;
+    }, { passive: true });
+
+    sliderViewport.addEventListener('touchend', () => {
+        if (!isDragging) return;
+        isDragging = false;
+
+        const swipeThreshold = 50;
+        const diff = touchStartX - touchEndX;
+
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                // Swiped left - next slide
+                nextSlide();
+            } else {
+                // Swiped right - previous slide
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    goToSlide(currentSlide);
+                } else {
+                    // If at first slide, allow going to last slide (visual loop)
+                    currentSlide = totalSlides - 1;
+                    goToSlide(currentSlide);
+                }
+            }
+        }
+
+        // Restart autoplay after swipe
+        setTimeout(() => {
+            isPaused = false;
+            startAutoplay();
+        }, 1000);
+    }, { passive: true });
+
+    // Initialize: start at slide 0 and begin autoplay
+    goToSlide(0);
+    startAutoplay();
+
+    // Handle window resize to restart autoplay if needed
+    window.addEventListener('resize', () => {
+        // Reset pause state on resize
+        isPaused = false;
+        startAutoplay();
+    });
+
+    // Pause autoplay when tab is not visible
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopAutoplay();
+        } else {
+            isPaused = false;
+            startAutoplay();
+        }
+    });
+}
 

@@ -21,6 +21,68 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Top Navigation Header -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-container">
+            <!-- Social Media Links (Left) -->
+            <div class="social">
+                <a href="https://www.facebook.com/stano.mokaya.7" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-link"
+                   aria-label="Visit our Facebook page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/stanomokaya?igsh=ZXhzNnJvMGY4cXRw" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-link"
+                   aria-label="Visit our Instagram page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                </a>
+                <a href="https://www.tiktok.com/@stano066?_r=1&_t=ZS-92xUhdrh1Xw" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-link"
+                   aria-label="Visit our TikTok page">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Brand Name (Center) -->
+            <div class="brand">
+                <a href="#home" class="brand-link">STANO FLEX FURNITURES</a>
+            </div>
+
+            <!-- Navigation Menu (Right) -->
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#deals" class="nav-link">Hot Deals</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="#location" class="nav-link">Location</a></li>
+                    <li><a href="#contact" class="nav-link">WhatsApp</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </button>
+        </div>
+    </header>
+
     <!-- Sticky WhatsApp Button -->
     <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20furniture%20collection." 
        class="sticky-whatsapp" 
@@ -33,7 +95,7 @@
     </a>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title">Transform Your Home with Premium Luxury Furniture</h1>
@@ -77,6 +139,80 @@
                             <line x1="7" y1="7" x2="7.01" y2="7"></line>
                         </svg>
                         <span>Quality Finish</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hot Deals Section -->
+    <section id="deals" class="hot-deals">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title hot-deals-title">Hot Deals 🔥</h2>
+            </div>
+            <div class="slider-viewport">
+                <div class="slider-track" id="hotDealsTrack">
+                    <div class="deal-slide">
+                        <img src="images/bed%2013.png" alt="Hot Deal - Bed" class="deal-image">
+                        <div class="deal-overlay">
+                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(bed%2013.png).%20Please%20share%20price%20and%20details." 
+                               class="deal-cta-btn" 
+                               target="_blank">
+                                WhatsApp to Order
+                            </a>
+                        </div>
+                    </div>
+                    <div class="deal-slide">
+                        <img src="images/sofa%2012.png" alt="Hot Deal - Sofa" class="deal-image">
+                        <div class="deal-overlay">
+                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(sofa%2012.png).%20Please%20share%20price%20and%20details." 
+                               class="deal-cta-btn" 
+                               target="_blank">
+                                WhatsApp to Order
+                            </a>
+                        </div>
+                    </div>
+                    <div class="deal-slide">
+                        <img src="images/sofa%207.png" alt="Hot Deal - Sofa" class="deal-image">
+                        <div class="deal-overlay">
+                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(sofa%207.png).%20Please%20share%20price%20and%20details." 
+                               class="deal-cta-btn" 
+                               target="_blank">
+                                WhatsApp to Order
+                            </a>
+                        </div>
+                    </div>
+                    <div class="deal-slide">
+                        <img src="images/sofa%203.png" alt="Hot Deal - Sofa" class="deal-image">
+                        <div class="deal-overlay">
+                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(sofa%203.png).%20Please%20share%20price%20and%20details." 
+                               class="deal-cta-btn" 
+                               target="_blank">
+                                WhatsApp to Order
+                            </a>
+                        </div>
+                    </div>
+                    <div class="deal-slide">
+                        <img src="images/sofa%202.png" alt="Hot Deal - Sofa" class="deal-image">
+                        <div class="deal-overlay">
+                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(sofa%202.png).%20Please%20share%20price%20and%20details." 
+                               class="deal-cta-btn" 
+                               target="_blank">
+                                WhatsApp to Order
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Duplicate first slide for seamless loop -->
+                    <div class="deal-slide">
+                        <img src="images/bed%2013.png" alt="Hot Deal - Bed" class="deal-image">
+                        <div class="deal-overlay">
+                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(bed%2013.png).%20Please%20share%20price%20and%20details." 
+                               class="deal-cta-btn" 
+                               target="_blank">
+                                WhatsApp to Order
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -197,7 +333,7 @@
     </section>
 
     <!-- Location & Trust -->
-    <section class="location-trust">
+    <section id="location" class="location-trust">
         <div class="container">
             <div class="location-content">
                 <div class="location-info">
@@ -237,8 +373,8 @@
         </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="faq">
+    <!-- FAQ / Reviews Section -->
+    <section id="reviews" class="faq">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Frequently Asked Questions</h2>
@@ -264,8 +400,8 @@
         </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="final-cta">
+    <!-- Final CTA / Contact Section -->
+    <section id="contact" class="final-cta">
         <div class="container">
             <h2 class="cta-title">Want More Designs?</h2>
             <p class="cta-subtitle">We'll send you more photos of similar designs on WhatsApp</p>
@@ -319,4 +455,5 @@
     <script src="app.js"></script>
 </body>
 </html>
+
 
