@@ -70,6 +70,7 @@
                     <li><a href="#gallery" class="nav-link">Gallery</a></li>
                     <li><a href="#reviews" class="nav-link">Reviews</a></li>
                     <li><a href="#location" class="nav-link">Location</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
                     <li><a href="#contact" class="nav-link">WhatsApp</a></li>
                 </ul>
             </nav>
@@ -154,9 +155,9 @@
             <div class="slider-viewport">
                 <div class="slider-track" id="hotDealsTrack">
                     <div class="deal-slide">
-                        <img src="images/bed%2013.png" alt="Hot Deal - Bed" class="deal-image">
+                        <img src="images/sofa%2011.png" alt="Hot Deal - Luxury Sofa" class="deal-image">
                         <div class="deal-overlay">
-                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(bed%2013.png).%20Please%20share%20price%20and%20details." 
+                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(sofa%2011.png).%20Please%20share%20price%20and%20details." 
                                class="deal-cta-btn" 
                                target="_blank">
                                 WhatsApp to Order
@@ -205,9 +206,9 @@
                     </div>
                     <!-- Duplicate first slide for seamless loop -->
                     <div class="deal-slide">
-                        <img src="images/bed%2013.png" alt="Hot Deal - Bed" class="deal-image">
+                        <img src="images/sofa%2011.png" alt="Hot Deal - Luxury Sofa" class="deal-image">
                         <div class="deal-overlay">
-                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(bed%2013.png).%20Please%20share%20price%20and%20details." 
+                            <a href="https://wa.me/254703124218?text=Hi%20Stano%20Flex%20Furniture%2C%20I%27m%20interested%20in%20this%20Hot%20Deal%20(sofa%2011.png).%20Please%20share%20price%20and%20details." 
                                class="deal-cta-btn" 
                                target="_blank">
                                 WhatsApp to Order
@@ -215,6 +216,15 @@
                         </div>
                     </div>
                 </div>
+            </div>
+            <div class="slider-controls">
+                <button type="button" class="slider-arrow slider-arrow-prev" id="hotDealsPrev" aria-label="Previous deal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="slider-dots" id="hotDealsDots" aria-label="Slide indicators"></div>
+                <button type="button" class="slider-arrow slider-arrow-next" id="hotDealsNext" aria-label="Next deal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
             </div>
         </div>
     </section>
@@ -359,22 +369,54 @@
                     </a>
                 </div>
                 <div class="map-container">
-                    <div class="map-placeholder">
-                        <p>Map: Gesima Town, Nyamira County</p>
-                        <p>Opposite Gesima Sub-County Hospital</p>
-                        <a href="https://www.google.com/maps/search/?api=1&query=Gesima+Sub-County+Hospital,+Nyamira+County" 
-                           target="_blank" 
-                           class="btn btn-secondary">
-                            Open in Google Maps
-                        </a>
-                    </div>
+                    <iframe 
+                        class="map-iframe"
+                        src="https://www.google.com/maps?q=Gesima+Sub-County+Hospital,+Nyamira+County,+Kenya&output=embed" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Stano Flex Furniture - Gesima Town, Nyamira County">
+                    </iframe>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Gesima+Sub-County+Hospital,+Nyamira+County" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="map-link-overlay">
+                        Open in Google Maps
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAQ / Reviews Section -->
-    <section id="reviews" class="faq">
+    <!-- Customer Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="section-subtitle">Real feedback from people who bought from Stano Flex Furniture</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars" aria-hidden="true">★★★★★</div>
+                    <p class="review-text">"Quality is top. The sofa we got is exactly as shown and very comfortable. Delivery was on time. I recommend Stano Flex."</p>
+                    <p class="review-author">— Mary K., Gesima</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars" aria-hidden="true">★★★★★</div>
+                    <p class="review-text">"Fair price and the finish is good. They helped me choose the right size for my sitting room. Very professional."</p>
+                    <p class="review-author">— James O., Nyamira</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars" aria-hidden="true">★★★★★</div>
+                    <p class="review-text">"Ordered through WhatsApp, paid and got delivery arranged. No stress. The bed is solid and looks great. Will buy again."</p>
+                    <p class="review-author">— Grace N., Keroka</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Frequently Asked Questions</h2>

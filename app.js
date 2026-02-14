@@ -93,6 +93,20 @@ const products = [
 // WhatsApp base URL
 const WHATSAPP_BASE = 'https://wa.me/254703124218';
 
+// Product URL hash prefix (each product has its own URL: #product/P1, #product/P2, ...)
+const PRODUCT_HASH_PREFIX = '#product/';
+
+function getProductIdFromHash() {
+    const hash = window.location.hash;
+    if (!hash || !hash.startsWith(PRODUCT_HASH_PREFIX)) return null;
+    return hash.slice(PRODUCT_HASH_PREFIX.length).trim() || null;
+}
+
+function openModalForProductId(productId) {
+    const product = products.find(p => p.id === productId);
+    if (product) openModal(product);
+}
+
 // Helper function to encode image filename (handles spaces)
 function encodeImagePath(filename) {
     return encodeURIComponent(filename);
@@ -117,28 +131,32 @@ function renderGallery() {
 
     galleryGrid.innerHTML = products.map(product => {
         const imagePath = getImagePath(product.filename);
+        const productUrl = PRODUCT_HASH_PREFIX + product.id;
         return `
-            <div class="product-card" data-product-id="${product.id}" role="button" tabindex="0" aria-label="View details for ${product.title}">
+            <a href="${productUrl}" class="product-card" data-product-id="${product.id}" data-product-url="${productUrl}" aria-label="View details for ${product.title}">
                 <img src="${imagePath}" alt="${product.title}" class="product-card-image" loading="lazy">
                 <div class="product-card-label">Tap to view details</div>
-            </div>
+            </a>
         `;
     }).join('');
 
-    // Add click event listeners to product cards
+    // Add click event listeners to product cards (prevent default and open modal so we control URL)
     const productCards = galleryGrid.querySelectorAll('.product-card');
     productCards.forEach(card => {
         const productId = card.getAttribute('data-product-id');
         const product = products.find(p => p.id === productId);
-        
+
         if (product) {
-            // Click handler
-            card.addEventListener('click', () => openModal(product));
-            
-            // Keyboard handler for accessibility
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.location.hash = PRODUCT_HASH_PREFIX + product.id;
+                openModal(product);
+            });
+
             card.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                if (e.key === 'Enter') {
                     e.preventDefault();
+                    window.location.hash = PRODUCT_HASH_PREFIX + product.id;
                     openModal(product);
                 }
             });
@@ -146,57 +164,103 @@ function renderGallery() {
     });
 }
 
-// Open product modal
+// Build WhatsApp order message from product and form details
+function buildOrderMessage(product, formData) {
+    const name = (formData.get('order-name') || '').trim() || 'Customer';
+    const phone = (formData.get('order-phone') || '').trim();
+    const notes = (formData.get('order-notes') || '').trim();
+    let msg = `Hi Stano Flex Furniture,\n\nI'm ${name}.`;
+    if (phone) msg += `\nPhone: ${phone}`;
+    msg += `\n\nI'm interested in: ${product.title} (${product.id}).`;
+    if (notes) msg += `\n\n${notes}`;
+    msg += '\n\nPlease share price, colors, size, and delivery details.';
+    return msg;
+}
+
+// Open product modal (with order form and URL update)
 function openModal(product) {
     const modal = document.getElementById('productModal');
     const modalBody = document.getElementById('modalBody');
-    
+
     if (!modal || !modalBody) return;
 
     const imagePath = getImagePath(product.filename);
-    const buyLink = createWhatsAppLink(product.whatsappMessageBuy);
     const moreLink = createWhatsAppLink(product.whatsappMessageMore);
+
+    // Update URL so this product has its own shareable link
+    history.replaceState(null, '', PRODUCT_HASH_PREFIX + product.id);
 
     modalBody.innerHTML = `
         <img src="${imagePath}" alt="${product.title}" class="modal-image">
         <h2 class="modal-title" id="modalTitle">${product.title}</h2>
         <p class="modal-description">${product.hiddenDescription}</p>
+        <button type="button" class="btn btn-gold btn-get-yours" id="modalGetYoursBtn">Get yours now</button>
+        <form class="order-form" id="productOrderForm" novalidate>
+            <label for="order-name">Your name <span class="required">*</span></label>
+            <input type="text" id="order-name" name="order-name" class="order-input" required placeholder="e.g. John Kamau" autocomplete="name">
+            <label for="order-phone">Phone (optional)</label>
+            <input type="tel" id="order-phone" name="order-phone" class="order-input" placeholder="e.g. 07XX XXX XXX" autocomplete="tel">
+            <label for="order-notes">Notes (optional)</label>
+            <textarea id="order-notes" name="order-notes" class="order-input order-textarea" placeholder="Preferred color, delivery area, etc." rows="2"></textarea>
+        </form>
         <div class="modal-ctas">
-            <a href="${buyLink}" class="btn btn-primary" target="_blank" aria-label="WhatsApp to order ${product.title}">
-                WhatsApp to Order This
-            </a>
-            <a href="${moreLink}" class="btn btn-secondary" target="_blank" aria-label="Request more photos like ${product.title}">
+            <button type="submit" form="productOrderForm" class="btn btn-primary btn-whatsapp" id="modalWhatsAppBtn">
+                Send via WhatsApp
+            </button>
+            <a href="${moreLink}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="Request more photos like ${product.title}">
                 Request More Photos Like This
             </a>
         </div>
     `;
 
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    
-    // Focus management for accessibility
-    const closeButton = document.getElementById('modalClose');
-    if (closeButton) {
-        closeButton.focus();
+    const form = modalBody.querySelector('#productOrderForm');
+    const whatsappBtn = modalBody.querySelector('#modalWhatsAppBtn');
+
+    if (form && whatsappBtn) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const message = buildOrderMessage(product, formData);
+            const url = createWhatsAppLink(message);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
     }
 
-    // Prevent body scroll when modal is open
+    const getYoursBtn = modalBody.querySelector('#modalGetYoursBtn');
+    if (getYoursBtn && form) {
+        getYoursBtn.addEventListener('click', () => {
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            modalBody.querySelector('#order-name')?.focus();
+        });
+    }
+
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+
+    const closeButton = document.getElementById('modalClose');
+    if (closeButton) closeButton.focus();
+
     document.body.style.overflow = 'hidden';
 }
 
-// Close product modal
+// Close product modal and clear product hash from URL
 function closeModal() {
     const modal = document.getElementById('productModal');
     if (!modal) return;
 
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
-    
-    // Restore body scroll
     document.body.style.overflow = '';
 
-    // Return focus to the product card that opened the modal
-    const activeCard = document.querySelector('.product-card:focus, .product-card[data-focused="true"]');
+    // Remove product hash so URL is clean (back button won’t reopen modal)
+    const path = window.location.pathname + window.location.search;
+    if (window.history.replaceState) {
+        window.history.replaceState(null, '', path || window.location.pathname || '/');
+    } else {
+        window.location.hash = '';
+    }
+
+    const activeCard = document.querySelector('.product-card[data-focused="true"]');
     if (activeCard) {
         activeCard.removeAttribute('data-focused');
         activeCard.focus();
@@ -248,13 +312,25 @@ function initModal() {
     });
 }
 
-// Track which product card opened the modal (for focus management)
+// Track which product card opened the modal (for focus return)
 document.addEventListener('click', (e) => {
     const productCard = e.target.closest('.product-card');
-    if (productCard) {
-        productCard.setAttribute('data-focused', 'true');
-    }
+    if (productCard) productCard.setAttribute('data-focused', 'true');
 });
+
+// Open product from URL on load and when hash changes (each product has its own URL)
+function initProductUrl() {
+    function checkHash() {
+        const id = getProductIdFromHash();
+        if (id) openModalForProductId(id);
+        else {
+            const modal = document.getElementById('productModal');
+            if (modal && modal.classList.contains('active')) closeModal();
+        }
+    }
+    if (getProductIdFromHash()) openModalForProductId(getProductIdFromHash());
+    window.addEventListener('hashchange', checkHash);
+}
 
 // Top Navigation Functions
 function initTopNavigation() {
@@ -411,6 +487,7 @@ function initTopNavigation() {
 document.addEventListener('DOMContentLoaded', () => {
     renderGallery();
     initModal();
+    initProductUrl();
     initHotDealsCarousel();
     initTopNavigation();
 });
@@ -419,12 +496,15 @@ document.addEventListener('DOMContentLoaded', () => {
 function initHotDealsCarousel() {
     const sliderTrack = document.getElementById('hotDealsTrack');
     const sliderViewport = document.querySelector('.slider-viewport');
-    
+    const dotsContainer = document.getElementById('hotDealsDots');
+    const prevBtn = document.getElementById('hotDealsPrev');
+    const nextBtn = document.getElementById('hotDealsNext');
+
     if (!sliderTrack || !sliderViewport) return;
 
     let currentSlide = 0;
     const totalSlides = 5; // Original slides (we have 6 with duplicate for loop)
-    const autoplayInterval = 3500; // 3.5 seconds
+    const autoplayInterval = 6000; // 6 seconds (slower for easier viewing)
     let autoplayTimer = null;
     let isPaused = false;
 
@@ -433,11 +513,50 @@ function initHotDealsCarousel() {
     let touchEndX = 0;
     let isDragging = false;
 
+    // Build dot indicators
+    if (dotsContainer) {
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+            dot.addEventListener('click', () => {
+                goToSlide(i);
+                updateDots();
+                stopAutoplay();
+                startAutoplay();
+            });
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function updateDots() {
+        if (!dotsContainer) return;
+        const dots = dotsContainer.querySelectorAll('.slider-dot');
+        const displayIndex = currentSlide >= totalSlides ? 0 : currentSlide;
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === displayIndex);
+        });
+    }
+
     // Function to move to a specific slide
     function goToSlide(index) {
         currentSlide = index;
         const translateX = -currentSlide * 100;
         sliderTrack.style.transform = `translateX(${translateX}%)`;
+        updateDots();
+    }
+
+    // Function to move to previous slide
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            goToSlide(currentSlide);
+        } else {
+            // Jump to last slide (visual loop)
+            currentSlide = totalSlides - 1;
+            goToSlide(currentSlide);
+        }
     }
 
     // Function to move to next slide
@@ -454,19 +573,24 @@ function initHotDealsCarousel() {
                 sliderTrack.style.transition = 'none';
                 currentSlide = 0;
                 goToSlide(0);
-                
+                updateDots();
+
                 // Force reflow
                 void sliderTrack.offsetWidth;
-                
+
                 // Re-enable transition
-                sliderTrack.style.transition = 'transform 0.6s ease-in-out';
-            }, 600); // Match transition duration
+                sliderTrack.style.transition = 'transform 1s ease-in-out';
+            }, 1000); // Match transition duration
             return;
         }
-        
+
         // Normal slide transition
         goToSlide(currentSlide);
     }
+
+    // Wire prev/next buttons
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); stopAutoplay(); startAutoplay(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); stopAutoplay(); startAutoplay(); });
 
     // Function to start autoplay
     function startAutoplay() {
